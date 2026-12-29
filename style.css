@@ -82,7 +82,7 @@ nav a:hover { border-color: var(--light); }
 nav a[aria-current] { border-color: var(--arch); }
 
 /* The beach huts: one for each shot, in the order of the film */
-.huts { --cols: 3; --hut: min(25vw, 8.4rem); --side: max(var(--gutter), calc((100vw - var(--wide)) / 2)); background: var(--tarmac); }
+.huts { --cols: 3; --hut: min(25vw, 8.4rem); --side: max(var(--gutter), calc((100vw - var(--wide)) / 2)); background: var(--tarmac); overflow-x: clip; }
 .huts-head { background: var(--lawn); padding: .4rem var(--side) .2rem; }
 .huts-head h2 { margin: 0 0 .5rem; }
 .huts-head p { min-height: 3.2em; margin: 0; }
