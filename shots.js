@@ -1,15 +1,17 @@
 (function () {
   var video = document.getElementById('film');
-  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.hut'));
   if (!video || !shots.length) return;
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var pendingTime = null;
+  var now = document.getElementById('now');
 
   function setCurrent(index) {
     shots.forEach(function (shot, i) {
       if (i === index) {
         shot.setAttribute('aria-current', 'true');
+        now.textContent = shot.querySelector('.say').textContent;
       } else {
         shot.removeAttribute('aria-current');
       }
@@ -18,7 +20,7 @@
 
   function currentIndex() {
     var t = video.currentTime;
-    var found = -1;
+    var found = 0;
     shots.forEach(function (shot, i) {
       if (parseFloat(shot.getAttribute('data-time')) <= t + 0.05) found = i;
     });
@@ -42,7 +44,7 @@
 
   video.addEventListener('timeupdate', function () {
     var i = currentIndex();
-    if (i >= 0) setCurrent(i);
+    if (video.currentTime > 0) setCurrent(i);
   });
 
   function playerOnScreen() {
