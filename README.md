@@ -8,7 +8,7 @@ To see it, open `index.html`. It works from this folder with nothing installed a
 
 - `index.html` is the Project page and `style.css` is how it looks.
 - `shots.js` makes the beach huts play the film. `field.js` draws the race from its finish times.
-- `film` has the film and its captions. `images` has the stills, which are all from the film.
+- `film` has the film and its captions. `images` has the stills, which are all from the film, and two drawings Claude made, which are the beach hut and the railing.
 - `fonts` has the lettering, which is Archivo, and its licence.
 
 How it was made is at the bottom of the Project page.
