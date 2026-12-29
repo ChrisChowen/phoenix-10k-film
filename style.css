@@ -87,7 +87,7 @@ nav a[aria-current] { border-color: var(--arch); }
 .huts-head h2 { margin: 0 0 .5rem; }
 .huts-head p { min-height: 3.2em; margin: 0; }
 .row {
-  list-style: none; margin: 0; padding: 0 var(--side) 1rem;
+  list-style: none; margin: 0; padding: 0 var(--side);
   --tall: calc(var(--hut) * 1.1); --each: calc(var(--tall) + 5rem); --grass: calc(var(--tall) * .9 + .9rem);
   display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-rows: var(--each);
   background: repeating-linear-gradient(var(--lawn) 0 var(--grass), var(--tarmac) 0 var(--each));

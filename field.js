@@ -35,6 +35,7 @@
   var pen = canvas.getContext('2d');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   var t = 0, playing = false, before = 0, W = 0, H = 0;
+  var untouched = true;          // it opens part way through, and the first press goes back to the start
 
   // each runner keeps the same place across the promenade, the same colour, and the same place in the pile
   var pile = {}, tallest = 0;
@@ -117,11 +118,12 @@
 
   button.addEventListener('click', function () {
     if (playing) { stop(); return; }
-    if (t >= LAST) t = 0;
+    if (untouched || t >= LAST) t = 0;
+    untouched = false;
     playing = true; before = 0; button.textContent = 'Pause';
     requestAnimationFrame(frame);
   });
-  slider.addEventListener('input', function () { stop(); t = +slider.value; draw(); stop(); });
+  slider.addEventListener('input', function () { untouched = false; t = +slider.value; stop(); draw(); });
 
   // if somebody has asked for less movement, there's no button and the slider does it
   function motion() { button.hidden = still.matches; if (still.matches) stop(); }
@@ -131,6 +133,6 @@
   canvas.hidden = false;
   window.addEventListener('resize', size);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
-  t = 15 * 60;
+  t = 40 * 60;
   size();
 })();
