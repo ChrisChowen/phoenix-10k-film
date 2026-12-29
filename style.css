@@ -76,6 +76,11 @@ h1 .k::after {
 .caption dt { font-weight: 640; }
 .caption dd { margin: 0; }
 
+nav { display: flex; gap: 1.4rem; margin: 0 0 1.5rem; font-weight: 640; }
+nav a { padding: .3rem 0; text-decoration: none; border-bottom: 3px solid transparent; }
+nav a:hover { border-color: var(--light); }
+nav a[aria-current] { border-color: var(--arch); }
+
 /* The beach huts: one for each shot, in the order of the film */
 .huts { --cols: 3; --hut: min(25vw, 8.4rem); --side: max(var(--gutter), calc((100vw - var(--wide)) / 2)); background: var(--tarmac); }
 .huts-head { background: var(--lawn); padding: .4rem var(--side) .2rem; }
@@ -135,6 +140,21 @@ input[type="range"] { width: 100%; height: 2.6rem; margin: 0; accent-color: var(
 .shingle { position: relative; }
 .shingle::before { content: ""; position: absolute; left: 0; right: 0; top: -2.875rem; height: 2.875rem; background: url("images/railing.svg") 0 0 / auto 100% repeat-x; }
 
+/* The Research page */
+.reading h1 { display: block; font-size: clamp(2.4rem, 6vw, 4.6rem); max-width: 14ch; padding-bottom: 1rem; line-height: .98; }
+.reading .shingle::before { display: none; }
+.part { display: grid; gap: .4rem clamp(1.6rem, 4vw, 4rem); padding: 1.8rem 0 1rem; border-top: 2px solid rgba(36, 25, 26, .75); }
+.part + .part { margin-top: 1.4rem; }
+.part h2 { font-size: clamp(1.4rem, 2.3vw, 1.9rem); line-height: 1.08; margin-bottom: .4rem; }
+.ref { display: inline-block; min-width: 1.5rem; padding: 0 .3rem; background: rgba(36, 25, 26, .12); font-size: .8rem; font-weight: 700; line-height: 1.5; text-align: center; text-decoration: none; vertical-align: .15em; }
+.ref:hover { background: var(--ink); color: var(--shingle); }
+.pair { display: grid; gap: 1rem; margin: 1.4rem 0 .6rem; }
+.pair figure { margin: 0; }
+.pair img { width: 100%; }
+figcaption { margin-top: .4rem; font-size: 1rem; }
+.sources ol { padding-left: 1.7rem; margin: 0; max-width: 74ch; }
+.sources li:target { outline: 3px solid var(--sun); outline-offset: 4px; }
+
 /* The sea */
 .sea { background: linear-gradient(#17697a, var(--sea) 60%); }
 .sources ul { padding-left: 1.2rem; margin: 0; max-width: 74ch; }
@@ -157,6 +177,8 @@ input[type="range"] { width: 100%; height: 2.6rem; margin: 0; accent-color: var(
   .huts { --cols: 10; --hut: min(7.9vw, 7.4rem); }
   .huts-head { display: flex; align-items: baseline; gap: 2rem; }
   .huts-head p { min-height: 0; }
+  .part { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .pair { grid-template-columns: 1fr 1fr; }
   .split { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); align-items: start; }
 }
 @media (prefers-reduced-motion: reduce) {
